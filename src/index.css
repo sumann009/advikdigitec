@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AdvikDigitech Design System - Premium Digital Agency Theme */
+
+@layer base {
+  :root {
+    /* Core Colors - Light Theme */
+    --background: 0 0% 100%;
+    --foreground: 210 20% 15%;
+
+    /* Brand Colors - Vibrant Gradients */
+    --brand-orange: 20 95% 55%;
+    --brand-orange-light: 25 95% 65%;
+    --brand-teal: 180 75% 45%;
+    --brand-teal-light: 180 75% 55%;
+    --brand-violet: 260 85% 60%;
+    --brand-violet-light: 260 85% 70%;
+
+    /* Primary System */
+    --primary: 250 60% 54%;             /* #5D3FD3 */
+    --primary-foreground: 0 0% 100%;    /* White text on primary */
+    --primary-glow: 250 60% 64%;   
+    
+    /* Secondary System */
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 210 20% 15%;
+
+    /* Card & Surface */
+    --card: 0 0% 100%;
+    --card-foreground: 210 20% 15%;
+    --card-hover: 210 15% 98%;
+
+    /* Muted & Accent */
+    --muted: 210 15% 95%;
+    --muted-foreground: 210 15% 45%;
+    --accent: 180 75% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Interactive States */
+    --border: 210 20% 88%;
+    --input: 210 20% 94%;
+    --ring: 20 95% 55%;
+
+    /* Utility */
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 140 65% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--brand-orange)), hsl(var(--brand-teal)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--brand-teal)), hsl(var(--brand-violet)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--brand-orange) / 0.1), hsl(var(--brand-teal) / 0.1), hsl(var(--brand-violet) / 0.1));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--muted)));
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px hsl(var(--brand-orange) / 0.1);
+    --shadow-md: 0 4px 12px hsl(var(--brand-orange) / 0.15);
+    --shadow-lg: 0 8px 24px hsl(var(--brand-orange) / 0.2);
+    --shadow-xl: 0 16px 48px hsl(var(--brand-orange) / 0.25);
+    --shadow-glow: 0 0 32px hsl(var(--primary-glow) / 0.4);
+
+    /* Animations */
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-brand-orange to-brand-teal rounded-full;
+  }
+}
+
+@layer components {
+  /* Hero Background Animation */
+  .hero-bg {
+    background: var(--gradient-hero);
+    animation: gradient-shift 8s ease-in-out infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Floating Animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  /* Pulse Glow */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse-glow {
+    from {
+      box-shadow: var(--shadow-md);
+    }
+    to {
+      box-shadow: var(--shadow-glow);
+    }
+  }
+
+  /* Card Hover Effect */
+  .card-hover {
+    transition: var(--transition-smooth);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* 3D Transform */
+  .transform-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
